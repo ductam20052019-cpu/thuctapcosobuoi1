@@ -1,0 +1,91 @@
+\#include <stdint.h>
+#include "stm32f401re.h"
+#include "stm32f401re_rcc.h"
+#include "stm32f401re_gpio.h"
+
+// Define Logic GPIO_PIN [cite: 11]
+#define GPIO_PIN_SET        1
+#define GPIO_PIN_RESET      0
+
+// Define GPIO_PIN cho Buzzer (PC9) [cite: 11]
+#define BUZZER_GPIO_PORT            GPIOC
+#define BUZZER_GPIO_PIN             GPIO_Pin_9
+#define BUZZER_PIN9                 9
+#define BUZZERControl_SetClock      RCC_AHB1Periph_GPIOC
+
+// Define GPIO_PIN cho Button B5 (PB4) [cite: 11]
+#define BUTTON_GPIO_PORT            GPIOB
+#define BUTTON_GPIO_PIN             GPIO_Pin_4
+#define BUTTON_B5_PIN               4
+#define BUTTONControl_SetClock      RCC_AHB1Periph_GPIOB
+
+// Bước 4: Khởi tạo Buzzer [cite: 15, 27]
+static void Buzzer_Init(void) {
+    GPIO_InitTypeDef GPIO_InitStructure;
+    RCC_AHB1PeriphClockCmd(BUZZERControl_SetClock, ENABLE); [cite: 33]
+
+    GPIO_InitStructure.GPIO_Pin = BUZZER_GPIO_PIN; [cite: 35]
+    GPIO_InitStructure.GPIO_Mode = GPIO_Mode_OUT; [cite: 37]
+    GPIO_InitStructure.GPIO_Speed = GPIO_Speed_50MHz; [cite: 39]
+    GPIO_InitStructure.GPIO_OType = GPIO_OType_PP; [cite: 40]
+    GPIO_InitStructure.GPIO_PuPd = GPIO_PuPd_DOWN; [cite: 42]
+
+    GPIO_Init(BUZZER_GPIO_PORT, &GPIO_InitStructure); [cite: 43]
+}
+
+// Bước 5: Khởi tạo Button [cite: 47, 58]
+static void Button_Init(void) {
+    GPIO_InitTypeDef GPIO_InitStructure;
+    RCC_AHB1PeriphClockCmd(BUTTONControl_SetClock, ENABLE); [cite: 64]
+
+    GPIO_InitStructure.GPIO_Pin = BUTTON_GPIO_PIN; [cite: 66]
+    GPIO_InitStructure.GPIO_Mode = GPIO_Mode_IN; [cite: 68]
+    GPIO_InitStructure.GPIO_Speed = GPIO_Speed_50MHz; [cite: 70]
+    GPIO_InitStructure.GPIO_PuPd = GPIO_PuPd_UP; [cite: 72]
+
+    GPIO_Init(BUTTON_GPIO_PORT, &GPIO_InitStructure); [cite: 73]
+}
+
+// Bước 6: Hàm điều khiển Buzzer [cite: 80]
+static void BuzzerControl_SetStatus(GPIO_TypeDef* GPIOx, uint8_t GPIO_PIN, uint8_t Status) {
+    if (Status == GPIO_PIN_SET) {
+        GPIOx->BSRRL |= (1 << GPIO_PIN); // Set bit
+    } else {
+        GPIOx->BSRRH |= (1 << GPIO_PIN); // Reset bit
+    }
+}
+
+// Bước 7: Hàm đọc trạng thái nút nhấn [cite: 94]
+static uint8_t ButtonRead_Status(GPIO_TypeDef* GPIOx, uint32_t GPIO_PIN) {
+    return (uint8_t)((GPIOx->IDR >> GPIO_PIN) & 0x01); // Đọc bit IDR [cite: 100, 101]
+}
+
+// Hàm Delay chống rung [cite: 105]
+void Delay(uint32_t time) {
+    while(time--) {
+        for(uint32_t i = 0; i < 5000; i++);
+    }
+}
+
+int main(void) {
+    Buzzer_Init();
+    Button_Init();
+
+    uint8_t buzzer_state = GPIO_PIN_RESET;
+
+    while(1) {
+        // Kiểm tra nút nhấn (B5 nhấn thì IDR = 0) [cite: 104]
+        if (ButtonRead_Status(BUTTON_GPIO_PORT, BUTTON_B5_PIN) == 0) {
+            Delay(10); // Chống rung [cite: 105]
+
+            // Chờ thả nút
+            while(ButtonRead_Status(BUTTON_GPIO_PORT, BUTTON_B5_PIN) == 0);
+
+            // Đảo trạng thái [cite: 104]
+            buzzer_state = (buzzer_state == GPIO_PIN_SET) ? GPIO_PIN_RESET : GPIO_PIN_SET;
+
+            // Cập nhật Buzzer [cite: 104]
+            BuzzerControl_SetStatus(BUZZER_GPIO_PORT, BUZZER_PIN9, buzzer_state);
+        }
+    }
+}

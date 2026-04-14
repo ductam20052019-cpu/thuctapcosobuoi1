@@ -1,0 +1,197 @@
+23:34:15 **** Incremental Build of configuration Debug for project gpio1 ****
+make -j16 all 
+arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I"C:/app hoc ptit/ide project/SDK_1.0.3_NUCLEO-F401RE/shared/Drivers/CMSIS/Include" -I"C:/app hoc ptit/ide project/SDK_1.0.3_NUCLEO-F401RE/shared/Drivers/STM32F401RE_StdPeriph_Driver/inc" -I../Inc -I"C:/app hoc ptit/ide project/SDK_1.0.3_NUCLEO-F401RE/shared/Middle/ucglib" -I"C:/app hoc ptit/ide project/SDK_1.0.3_NUCLEO-F401RE/shared/Middle/sensor" -I"C:/app hoc ptit/ide project/SDK_1.0.3_NUCLEO-F401RE/shared/Middle/button" -I"C:/app hoc ptit/ide project/SDK_1.0.3_NUCLEO-F401RE/shared/Middle/buzzer" -I"C:/app hoc ptit/ide project/SDK_1.0.3_NUCLEO-F401RE/shared/Middle/led" -I"C:/app hoc ptit/ide project/SDK_1.0.3_NUCLEO-F401RE/shared/Middle/rtos" -I"C:/app hoc ptit/ide project/SDK_1.0.3_NUCLEO-F401RE/shared/Middle/serial" -I"C:/app hoc ptit/ide project/SDK_1.0.3_NUCLEO-F401RE/shared/Utilities" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
+../Src/main.c:1:1: error: stray '\' in program
+    1 | \#include <stdint.h>
+      | ^
+../Src/main.c:1:2: error: stray '#' in program
+    1 | \#include <stdint.h>
+      |  ^
+../Src/main.c:1:11: error: expected '=', ',', ';', 'asm' or '__attribute__' before '<' token
+    1 | \#include <stdint.h>
+      |           ^
+In file included from ../Src/main.c:2:
+C:/app hoc ptit/ide project/SDK_1.0.3_NUCLEO-F401RE/shared/Drivers/CMSIS/Include/stm32f401re.h:134:4: warning: data definition has no type or storage class
+  134 |  } IRQn_Type;
+      |    ^~~~~~~~~
+C:/app hoc ptit/ide project/SDK_1.0.3_NUCLEO-F401RE/shared/Drivers/CMSIS/Include/stm32f401re.h:134:4: error: type defaults to 'int' in declaration of 'IRQn_Type' [-Wimplicit-int]
+In file included from C:/app hoc ptit/ide project/SDK_1.0.3_NUCLEO-F401RE/shared/Drivers/CMSIS/Include/stm32f401re.h:140:
+C:/app hoc ptit/ide project/SDK_1.0.3_NUCLEO-F401RE/shared/Drivers/CMSIS/Include/core_cm4.h:1547:37: error: expected declaration specifiers or '...' before 'IRQn_Type'
+ 1547 | __STATIC_INLINE void NVIC_EnableIRQ(IRQn_Type IRQn)
+      |                                     ^~~~~~~~~
+C:/app hoc ptit/ide project/SDK_1.0.3_NUCLEO-F401RE/shared/Drivers/CMSIS/Include/core_cm4.h:1559:38: error: expected declaration specifiers or '...' before 'IRQn_Type'
+ 1559 | __STATIC_INLINE void NVIC_DisableIRQ(IRQn_Type IRQn)
+      |                                      ^~~~~~~~~
+C:/app hoc ptit/ide project/SDK_1.0.3_NUCLEO-F401RE/shared/Drivers/CMSIS/Include/core_cm4.h:1575:45: error: expected declaration specifiers or '...' before 'IRQn_Type'
+ 1575 | __STATIC_INLINE uint32_t NVIC_GetPendingIRQ(IRQn_Type IRQn)
+      |                                             ^~~~~~~~~
+C:/app hoc ptit/ide project/SDK_1.0.3_NUCLEO-F401RE/shared/Drivers/CMSIS/Include/core_cm4.h:1587:41: error: expected declaration specifiers or '...' before 'IRQn_Type'
+ 1587 | __STATIC_INLINE void NVIC_SetPendingIRQ(IRQn_Type IRQn)
+      |                                         ^~~~~~~~~
+C:/app hoc ptit/ide project/SDK_1.0.3_NUCLEO-F401RE/shared/Drivers/CMSIS/Include/core_cm4.h:1599:43: error: expected declaration specifiers or '...' before 'IRQn_Type'
+ 1599 | __STATIC_INLINE void NVIC_ClearPendingIRQ(IRQn_Type IRQn)
+      |                                           ^~~~~~~~~
+C:/app hoc ptit/ide project/SDK_1.0.3_NUCLEO-F401RE/shared/Drivers/CMSIS/Include/core_cm4.h:1614:41: error: expected declaration specifiers or '...' before 'IRQn_Type'
+ 1614 | __STATIC_INLINE uint32_t NVIC_GetActive(IRQn_Type IRQn)
+      |                                         ^~~~~~~~~
+C:/app hoc ptit/ide project/SDK_1.0.3_NUCLEO-F401RE/shared/Drivers/CMSIS/Include/core_cm4.h:1629:39: error: expected declaration specifiers or '...' before 'IRQn_Type'
+ 1629 | __STATIC_INLINE void NVIC_SetPriority(IRQn_Type IRQn, uint32_t priority)
+      |                                       ^~~~~~~~~
+C:/app hoc ptit/ide project/SDK_1.0.3_NUCLEO-F401RE/shared/Drivers/CMSIS/Include/core_cm4.h:1651:43: error: expected declaration specifiers or '...' before 'IRQn_Type'
+ 1651 | __STATIC_INLINE uint32_t NVIC_GetPriority(IRQn_Type IRQn)
+      |                                           ^~~~~~~~~
+C:/app hoc ptit/ide project/SDK_1.0.3_NUCLEO-F401RE/shared/Drivers/CMSIS/Include/core_cm4.h: In function 'SysTick_Config':
+C:/app hoc ptit/ide project/SDK_1.0.3_NUCLEO-F401RE/shared/Drivers/CMSIS/Include/core_cm4.h:1765:3: error: implicit declaration of function 'NVIC_SetPriority'; did you mean 'NVIC_DecodePriority'? [-Wimplicit-function-declaration]
+ 1765 |   NVIC_SetPriority (SysTick_IRQn, (1UL << __NVIC_PRIO_BITS) - 1UL); /* set Priority for Systick Interrupt */
+      |   ^~~~~~~~~~~~~~~~
+      |   NVIC_DecodePriority
+C:/app hoc ptit/ide project/SDK_1.0.3_NUCLEO-F401RE/shared/Drivers/CMSIS/Include/core_cm4.h:1765:21: error: 'SysTick_IRQn' undeclared (first use in this function); did you mean 'SysTick_Type'?
+ 1765 |   NVIC_SetPriority (SysTick_IRQn, (1UL << __NVIC_PRIO_BITS) - 1UL); /* set Priority for Systick Interrupt */
+      |                     ^~~~~~~~~~~~
+      |                     SysTick_Type
+C:/app hoc ptit/ide project/SDK_1.0.3_NUCLEO-F401RE/shared/Drivers/CMSIS/Include/core_cm4.h:1765:21: note: each undeclared identifier is reported only once for each function it appears in
+In file included from ../Src/main.c:4:
+C:/app hoc ptit/ide project/SDK_1.0.3_NUCLEO-F401RE/shared/Drivers/STM32F401RE_StdPeriph_Driver/inc/stm32f401re_gpio.h: At top level:
+C:/app hoc ptit/ide project/SDK_1.0.3_NUCLEO-F401RE/shared/Drivers/STM32F401RE_StdPeriph_Driver/inc/stm32f401re_gpio.h:81:9: error: unknown type name 'GPIO_RegDef_t'
+   81 |         GPIO_RegDef_t *pGPIOx;
+      |         ^~~~~~~~~~~~~
+C:/app hoc ptit/ide project/SDK_1.0.3_NUCLEO-F401RE/shared/Drivers/STM32F401RE_StdPeriph_Driver/inc/stm32f401re_gpio.h:82:9: error: unknown type name 'GPIO_PinConfig_t'
+   82 |         GPIO_PinConfig_t GPIO_PinConfig;
+      |         ^~~~~~~~~~~~~~~~
+../Src/main.c: In function 'Buzzer_Init':
+../Src/main.c:25:61: error: expected expression before '[' token
+   25 |     RCC_AHB1PeriphClockCmd(BUZZERControl_SetClock, ENABLE); [cite: 33]
+      |                                                             ^
+../Src/main.c:25:62: error: 'cite' undeclared (first use in this function)
+   25 |     RCC_AHB1PeriphClockCmd(BUZZERControl_SetClock, ENABLE); [cite: 33]
+      |                                                              ^~~~
+../Src/main.c:25:71: error: expected ';' before 'GPIO_InitStructure'
+   25 |     RCC_AHB1PeriphClockCmd(BUZZERControl_SetClock, ENABLE); [cite: 33]
+      |                                                                       ^
+      |                                                                       ;
+   26 | 
+   27 |     GPIO_InitStructure.GPIO_Pin = BUZZER_GPIO_PIN; [cite: 35]
+      |     ~~~~~~~~~~~~~~~~~~                                                 
+../Src/main.c:27:52: error: expected expression before '[' token
+   27 |     GPIO_InitStructure.GPIO_Pin = BUZZER_GPIO_PIN; [cite: 35]
+      |                                                    ^
+../Src/main.c:27:62: error: expected ';' before 'GPIO_InitStructure'
+   27 |     GPIO_InitStructure.GPIO_Pin = BUZZER_GPIO_PIN; [cite: 35]
+      |                                                              ^
+      |                                                              ;
+   28 |     GPIO_InitStructure.GPIO_Mode = GPIO_Mode_OUT; [cite: 37]
+      |     ~~~~~~~~~~~~~~~~~~                                        
+../Src/main.c:28:51: error: expected expression before '[' token
+   28 |     GPIO_InitStructure.GPIO_Mode = GPIO_Mode_OUT; [cite: 37]
+      |                                                   ^
+../Src/main.c:28:61: error: expected ';' before 'GPIO_InitStructure'
+   28 |     GPIO_InitStructure.GPIO_Mode = GPIO_Mode_OUT; [cite: 37]
+      |                                                             ^
+      |                                                             ;
+   29 |     GPIO_InitStructure.GPIO_Speed = GPIO_Speed_50MHz; [cite: 39]
+      |     ~~~~~~~~~~~~~~~~~~                                       
+../Src/main.c:29:55: error: expected expression before '[' token
+   29 |     GPIO_InitStructure.GPIO_Speed = GPIO_Speed_50MHz; [cite: 39]
+      |                                                       ^
+../Src/main.c:29:65: error: expected ';' before 'GPIO_InitStructure'
+   29 |     GPIO_InitStructure.GPIO_Speed = GPIO_Speed_50MHz; [cite: 39]
+      |                                                                 ^
+      |                                                                 ;
+   30 |     GPIO_InitStructure.GPIO_OType = GPIO_OType_PP; [cite: 40]
+      |     ~~~~~~~~~~~~~~~~~~                                           
+../Src/main.c:30:52: error: expected expression before '[' token
+   30 |     GPIO_InitStructure.GPIO_OType = GPIO_OType_PP; [cite: 40]
+      |                                                    ^
+../Src/main.c:30:62: error: expected ';' before 'GPIO_InitStructure'
+   30 |     GPIO_InitStructure.GPIO_OType = GPIO_OType_PP; [cite: 40]
+      |                                                              ^
+      |                                                              ;
+   31 |     GPIO_InitStructure.GPIO_PuPd = GPIO_PuPd_DOWN; [cite: 42]
+      |     ~~~~~~~~~~~~~~~~~~                                        
+../Src/main.c:31:52: error: expected expression before '[' token
+   31 |     GPIO_InitStructure.GPIO_PuPd = GPIO_PuPd_DOWN; [cite: 42]
+      |                                                    ^
+../Src/main.c:31:62: error: expected ';' before 'GPIO_Init'
+   31 |     GPIO_InitStructure.GPIO_PuPd = GPIO_PuPd_DOWN; [cite: 42]
+      |                                                              ^
+      |                                                              ;
+   32 | 
+   33 |     GPIO_Init(BUZZER_GPIO_PORT, &GPIO_InitStructure); [cite: 43]
+      |     ~~~~~~~~~                                                 
+../Src/main.c:33:55: error: expected expression before '[' token
+   33 |     GPIO_Init(BUZZER_GPIO_PORT, &GPIO_InitStructure); [cite: 43]
+      |                                                       ^
+../Src/main.c:33:65: error: expected ';' before '}' token
+   33 |     GPIO_Init(BUZZER_GPIO_PORT, &GPIO_InitStructure); [cite: 43]
+      |                                                                 ^
+      |                                                                 ;
+   34 | }
+      | ~                                                                
+../Src/main.c:24:22: warning: unused variable 'GPIO_InitStructure' [-Wunused-variable]
+   24 |     GPIO_InitTypeDef GPIO_InitStructure;
+      |                      ^~~~~~~~~~~~~~~~~~
+../Src/main.c: In function 'Button_Init':
+../Src/main.c:39:61: error: expected expression before '[' token
+   39 |     RCC_AHB1PeriphClockCmd(BUTTONControl_SetClock, ENABLE); [cite: 64]
+      |                                                             ^
+../Src/main.c:39:62: error: 'cite' undeclared (first use in this function)
+   39 |     RCC_AHB1PeriphClockCmd(BUTTONControl_SetClock, ENABLE); [cite: 64]
+      |                                                              ^~~~
+../Src/main.c:39:71: error: expected ';' before 'GPIO_InitStructure'
+   39 |     RCC_AHB1PeriphClockCmd(BUTTONControl_SetClock, ENABLE); [cite: 64]
+      |                                                                       ^
+      |                                                                       ;
+   40 | 
+   41 |     GPIO_InitStructure.GPIO_Pin = BUTTON_GPIO_PIN; [cite: 66]
+      |     ~~~~~~~~~~~~~~~~~~                                                 
+../Src/main.c:41:52: error: expected expression before '[' token
+   41 |     GPIO_InitStructure.GPIO_Pin = BUTTON_GPIO_PIN; [cite: 66]
+      |                                                    ^
+../Src/main.c:41:62: error: expected ';' before 'GPIO_InitStructure'
+   41 |     GPIO_InitStructure.GPIO_Pin = BUTTON_GPIO_PIN; [cite: 66]
+      |                                                              ^
+      |                                                              ;
+   42 |     GPIO_InitStructure.GPIO_Mode = GPIO_Mode_IN; [cite: 68]
+      |     ~~~~~~~~~~~~~~~~~~                                        
+../Src/main.c:42:50: error: expected expression before '[' token
+   42 |     GPIO_InitStructure.GPIO_Mode = GPIO_Mode_IN; [cite: 68]
+      |                                                  ^
+../Src/main.c:42:60: error: expected ';' before 'GPIO_InitStructure'
+   42 |     GPIO_InitStructure.GPIO_Mode = GPIO_Mode_IN; [cite: 68]
+      |                                                            ^
+      |                                                            ;
+   43 |     GPIO_InitStructure.GPIO_Speed = GPIO_Speed_50MHz; [cite: 70]
+      |     ~~~~~~~~~~~~~~~~~~                                      
+../Src/main.c:43:55: error: expected expression before '[' token
+   43 |     GPIO_InitStructure.GPIO_Speed = GPIO_Speed_50MHz; [cite: 70]
+      |                                                       ^
+../Src/main.c:43:65: error: expected ';' before 'GPIO_InitStructure'
+   43 |     GPIO_InitStructure.GPIO_Speed = GPIO_Speed_50MHz; [cite: 70]
+      |                                                                 ^
+      |                                                                 ;
+   44 |     GPIO_InitStructure.GPIO_PuPd = GPIO_PuPd_UP; [cite: 72]
+      |     ~~~~~~~~~~~~~~~~~~                                           
+../Src/main.c:44:50: error: expected expression before '[' token
+   44 |     GPIO_InitStructure.GPIO_PuPd = GPIO_PuPd_UP; [cite: 72]
+      |                                                  ^
+../Src/main.c:44:60: error: expected ';' before 'GPIO_Init'
+   44 |     GPIO_InitStructure.GPIO_PuPd = GPIO_PuPd_UP; [cite: 72]
+      |                                                            ^
+      |                                                            ;
+   45 | 
+   46 |     GPIO_Init(BUTTON_GPIO_PORT, &GPIO_InitStructure); [cite: 73]
+      |     ~~~~~~~~~                                               
+../Src/main.c:46:55: error: expected expression before '[' token
+   46 |     GPIO_Init(BUTTON_GPIO_PORT, &GPIO_InitStructure); [cite: 73]
+      |                                                       ^
+../Src/main.c:46:65: error: expected ';' before '}' token
+   46 |     GPIO_Init(BUTTON_GPIO_PORT, &GPIO_InitStructure); [cite: 73]
+      |                                                                 ^
+      |                                                                 ;
+   47 | }
+      | ~                                                                
+../Src/main.c:38:22: warning: unused variable 'GPIO_InitStructure' [-Wunused-variable]
+   38 |     GPIO_InitTypeDef GPIO_InitStructure;
+      |                      ^~~~~~~~~~~~~~~~~~
+make: *** [Src/subdir.mk:25: Src/main.o] Error 1
+"make -j16 all" terminated with exit code 2. Build might be incomplete.
